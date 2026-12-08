@@ -17,7 +17,7 @@ export function RatingHistogram({
     <section className="grid gap-4">
       <div className="flex items-baseline justify-between">
         <h2 className="eyebrow">{label}</h2>
-        <span className="font-mono text-xs text-muted-foreground tabular-nums">
+        <span className="tabular-nums text-xs text-muted-foreground">
           {count.toLocaleString()} {count === 1 ? "rating" : "ratings"}
         </span>
       </div>
@@ -33,16 +33,16 @@ export function RatingHistogram({
               />
             ))}
           </div>
-          <div className="flex justify-between font-mono text-[10px] text-muted-foreground" aria-hidden>
+          <div className="flex justify-between tabular-nums text-[10px] text-muted-foreground" aria-hidden>
             <span>½</span>
             <span>★★★★★</span>
           </div>
         </div>
         <div className="text-right">
-          <div className="font-display text-5xl leading-none tabular-nums">
+          <div className="font-display text-4xl leading-none tabular-nums">
             {average != null ? (average / 2).toFixed(1) : "—"}
           </div>
-          <div className="mt-1 font-mono text-[10px] text-muted-foreground">of 5</div>
+          <div className="mt-1 tabular-nums text-[10px] text-muted-foreground">of 5</div>
         </div>
       </div>
       <p className="sr-only">

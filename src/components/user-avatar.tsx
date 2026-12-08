@@ -32,7 +32,7 @@ export function UserAvatar({
   return (
     <Avatar size={size} className={className}>
       {image && <AvatarImage src={image} alt="" />}
-      <AvatarFallback className={cn(tint, "font-display text-[0.95em] text-foreground/90")}>
+      <AvatarFallback className={cn(tint, "text-[0.8em] font-medium text-foreground/90")}>
         {initials || "?"}
       </AvatarFallback>
     </Avatar>

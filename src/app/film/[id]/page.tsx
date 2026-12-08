@@ -70,13 +70,13 @@ export default async function FilmPage({ params }: PageProps<"/film/[id]">) {
 
         <div className="min-w-0 md:pt-40">
           <p className="eyebrow">{facts.join("  ·  ")}</p>
-          <h1 className="mt-3 font-display text-5xl leading-[0.98] text-balance sm:text-7xl">{film.title}</h1>
+          <h1 className="mt-3 font-display text-4xl leading-[1.02] tracking-[-0.045em] text-balance sm:text-6xl">{film.title}</h1>
           {film.director && (
             <p className="mt-4 text-lg text-muted-foreground">
               Directed by <span className="text-foreground">{film.director}</span>
             </p>
           )}
-          {film.tagline && <p className="mt-8 font-display text-2xl text-foreground/80 italic">{film.tagline}</p>}
+          {film.tagline && <p className="mt-8 text-xl font-medium tracking-tight text-foreground/80">{film.tagline}</p>}
           {film.overview && (
             <p className={cn("max-w-[60ch] text-[17px] leading-8 text-foreground/75", film.tagline ? "mt-3" : "mt-8")}>
               {film.overview}
@@ -114,7 +114,7 @@ export default async function FilmPage({ params }: PageProps<"/film/[id]">) {
             />
           ) : (
             <div className="rounded-md border bg-card/70 p-6">
-              <p className="font-display text-2xl leading-tight">Seen it?</p>
+              <p className="font-display text-xl leading-tight">Seen it?</p>
               <p className="mt-1 text-sm text-muted-foreground">Log it, rate it and keep your thoughts.</p>
               <Link
                 href={`/sign-in?next=${encodeURIComponent(`/film/${film.id}`)}`}
@@ -130,19 +130,19 @@ export default async function FilmPage({ params }: PageProps<"/film/[id]">) {
           <dl className="grid grid-cols-2 border-t pt-5">
             <div>
               <dt className="eyebrow flex items-center gap-1.5"><EyeIcon className="size-3" /> Watched</dt>
-              <dd className="mt-1 font-display text-3xl tabular-nums">{stats.watched}</dd>
+              <dd className="mt-1 font-display text-2xl tabular-nums">{stats.watched}</dd>
             </div>
             <div>
               <dt className="eyebrow flex items-center gap-1.5"><HeartIcon className="size-3" /> Liked</dt>
-              <dd className="mt-1 font-display text-3xl tabular-nums">{stats.likes}</dd>
+              <dd className="mt-1 font-display text-2xl tabular-nums">{stats.likes}</dd>
             </div>
           </dl>
         </aside>
 
         <section className="md:col-[2/-1] lg:col-[2/3]">
           <div className="mb-2 flex items-end justify-between border-b pb-4">
-            <h2 className="font-display text-3xl leading-none sm:text-4xl">Reviews</h2>
-            <span className="font-mono text-xs text-muted-foreground tabular-nums">{reviews.length}</span>
+            <h2 className="font-display text-2xl leading-none sm:text-3xl">Reviews</h2>
+            <span className="tabular-nums text-xs text-muted-foreground">{reviews.length}</span>
           </div>
           {reviews.length === 0 ? (
             <p className="py-8 text-muted-foreground">No reviews yet. Be the first to write one.</p>

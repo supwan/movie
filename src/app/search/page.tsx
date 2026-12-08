@@ -41,7 +41,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
             type="search"
             defaultValue={q}
             placeholder="Title of a film you've seen…"
-            className="min-w-0 flex-1 bg-transparent font-display text-4xl outline-none placeholder:text-foreground/25 sm:text-6xl"
+            className="min-w-0 flex-1 bg-transparent font-display text-3xl tracking-[-0.04em] outline-none placeholder:text-foreground/25 sm:text-5xl"
             autoFocus={!q}
           />
           <button
@@ -55,7 +55,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
       </form>
 
       <div className="mt-12 mb-8 flex items-baseline justify-between">
-        <h1 className="font-display text-3xl sm:text-4xl">
+        <h1 className="font-display text-2xl sm:text-3xl">
           {q ? (
             <>
               Results for <em className="text-brand">{q}</em>
@@ -65,14 +65,14 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
           )}
         </h1>
         {q && (
-          <span className="font-mono text-xs text-muted-foreground tabular-nums">
+          <span className="tabular-nums text-xs text-muted-foreground">
             {results.totalResults.toLocaleString()} {results.totalResults === 1 ? "film" : "films"}
           </span>
         )}
       </div>
 
       {results.results.length === 0 ? (
-        <p className="font-display text-2xl text-muted-foreground">No films found. Try a different title.</p>
+        <p className="text-lg text-muted-foreground">No films found. Try a different title.</p>
       ) : (
         <PosterGrid>
           {results.results.map((film) => {
@@ -91,7 +91,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
           ) : (
             <span />
           )}
-          <span className="font-mono text-xs text-muted-foreground">
+          <span className="tabular-nums text-xs text-muted-foreground">
             {page} / {results.totalPages}
           </span>
           {page < results.totalPages ? (

@@ -39,7 +39,7 @@ export function UserMenu({
         <DropdownMenuGroup>
           <DropdownMenuLabel className="grid gap-0.5 py-2">
             <span className="text-sm font-medium text-foreground">{user.name}</span>
-            <span className="font-mono text-xs text-muted-foreground">@{user.username}</span>
+            <span className="tabular-nums text-xs text-muted-foreground">@{user.username}</span>
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />

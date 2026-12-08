@@ -40,7 +40,7 @@ export default async function Home() {
           <p className="eyebrow">
             {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}
           </p>
-          <h1 className="mt-3 font-display text-5xl leading-[1.02] sm:text-7xl">
+          <h1 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">
             Welcome back, <em className="text-brand">{user.name.split(" ")[0]}</em>.
           </h1>
           {myStats && myStats.films > 0 ? (
@@ -138,7 +138,7 @@ function Hero({ feature }: { feature?: MovieSummary }) {
 
       <div className="relative mx-auto w-full max-w-7xl px-6 pt-32 pb-16 sm:pb-20">
         <p className="eyebrow text-foreground/70">A diary for film</p>
-        <h1 className="mt-5 max-w-4xl font-display text-6xl leading-[0.95] text-balance sm:text-8xl lg:text-[7.5rem]">
+        <h1 className="mt-5 max-w-4xl font-display text-5xl leading-[1] tracking-[-0.045em] text-balance sm:text-7xl lg:text-[5.75rem]">
           Every film you&apos;ve seen, <em className="text-brand">remembered.</em>
         </h1>
         <p className="mt-7 max-w-md text-lg leading-relaxed text-foreground/70">
@@ -163,8 +163,8 @@ function Hero({ feature }: { feature?: MovieSummary }) {
             className="mt-16 inline-flex items-baseline gap-2 text-foreground/60 transition-colors hover:text-foreground sm:absolute sm:right-6 sm:bottom-20 sm:mt-0"
           >
             <span className="eyebrow">Now trending</span>
-            <span className="font-display text-lg italic">{feature.title}</span>
-            {feature.releaseDate && <span className="font-mono text-xs">{yearOf(feature.releaseDate)}</span>}
+            <span className="text-sm font-medium">{feature.title}</span>
+            {feature.releaseDate && <span className="tabular-nums text-xs">{yearOf(feature.releaseDate)}</span>}
           </Link>
         )}
       </div>
@@ -175,7 +175,7 @@ function Hero({ feature }: { feature?: MovieSummary }) {
 function SectionHeading({ title, href, link }: { title: string; href?: string; link?: string }) {
   return (
     <div className="mb-8 flex items-end justify-between gap-4 border-b pb-4">
-      <h2 className="font-display text-3xl leading-none sm:text-4xl">{title}</h2>
+      <h2 className="font-display text-2xl leading-none sm:text-3xl">{title}</h2>
       {href && (
         <Link href={href} className="group inline-flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           {link}
@@ -201,11 +201,11 @@ function ActivityRow({
       </Link>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
-          <Link href={`/film/${film.id}`} className="truncate font-display text-2xl leading-tight hover:text-brand">
+          <Link href={`/film/${film.id}`} className="truncate text-lg leading-tight font-semibold tracking-tight hover:text-brand">
             {film.title}
           </Link>
           {film.releaseDate && (
-            <span className="shrink-0 font-mono text-xs text-muted-foreground">{yearOf(film.releaseDate)}</span>
+            <span className="shrink-0 tabular-nums text-xs text-muted-foreground">{yearOf(film.releaseDate)}</span>
           )}
         </div>
         <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
@@ -215,7 +215,7 @@ function ActivityRow({
           </Link>
           <Stars rating={rating} />
           {liked && <HeartIcon className="size-3 fill-like stroke-0" aria-label="Liked" />}
-          <span className="font-mono text-[11px] text-muted-foreground">{timeAgo(updatedAt)}</span>
+          <span className="tabular-nums text-[11px] text-muted-foreground">{timeAgo(updatedAt)}</span>
         </div>
         {excerpt && (
           <p className="mt-3 line-clamp-2 text-[15px] leading-6 text-foreground/70">{excerpt}</p>

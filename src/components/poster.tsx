@@ -34,7 +34,7 @@ export function PosterImage({
         <img src={src} alt={`${film.title} poster`} loading="lazy" className="size-full object-cover" />
       ) : (
         <div className="flex size-full flex-col justify-end gap-1 p-3">
-          <span className="font-display text-lg leading-tight text-foreground/85">{film.title}</span>
+          <span className="text-base leading-tight font-medium text-foreground/85">{film.title}</span>
           {film.releaseDate && <span className="eyebrow">{yearOf(film.releaseDate)}</span>}
         </div>
       )}
@@ -78,7 +78,7 @@ export function Poster({
           <Link href={`/film/${film.id}`} className="line-clamp-1 text-sm leading-snug hover:text-brand">
             {film.title}
           </Link>
-          {year && <span className="font-mono text-xs text-muted-foreground">{year}</span>}
+          {year && <span className="tabular-nums text-xs text-muted-foreground">{year}</span>}
         </div>
       )}
       {(hasBadges || meta) && (

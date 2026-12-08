@@ -39,7 +39,7 @@ export function ReviewItem({
           )}
           <Stars rating={rating} />
           {liked && <HeartIcon className="size-3 fill-like stroke-0" aria-label="Liked" />}
-          <span className="font-mono text-[11px] text-muted-foreground">
+          <span className="tabular-nums text-[11px] text-muted-foreground">
             {watchedOn ? `Watched ${formatDate(watchedOn)}` : `Logged ${formatDate(updatedAt)}`}
           </span>
         </div>

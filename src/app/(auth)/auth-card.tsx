@@ -28,7 +28,7 @@ export async function AuthCard({
     <div className="mx-auto grid max-w-7xl gap-16 px-6 py-16 lg:min-h-[calc(100vh-4rem)] lg:grid-cols-[minmax(0,420px)_1fr] lg:items-center lg:py-10">
       <div>
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-3 font-display text-5xl leading-[1] sm:text-6xl">{title}</h1>
+        <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-[-0.045em] sm:text-5xl">{title}</h1>
         <p className="mt-4 text-muted-foreground">{description}</p>
         <div className="mt-10">{children}</div>
         <p className="mt-8 border-t pt-6 text-sm text-muted-foreground">

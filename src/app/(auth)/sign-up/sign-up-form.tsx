@@ -53,7 +53,7 @@ export function SignUpForm({ next }: { next: string }) {
           pattern="[A-Za-z0-9_.]+"
           title="Letters, numbers, underscores and dots"
         />
-        <p className="font-mono text-[11px] text-muted-foreground">/u/<span className="text-foreground/70">username</span></p>
+        <p className="tabular-nums text-[11px] text-muted-foreground">/u/<span className="text-foreground/70">username</span></p>
       </div>
       <div className="grid gap-1.5">
         <Label htmlFor="email" className="eyebrow">Email</Label>

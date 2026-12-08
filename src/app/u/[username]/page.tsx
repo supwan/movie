@@ -68,13 +68,13 @@ export default async function ProfilePage({ params, searchParams }: PageProps<"/
             <p className="eyebrow">
               @{profile.displayUsername ?? profile.username} · Since {profile.createdAt.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })}
             </p>
-            <h1 className="mt-2 font-display text-5xl leading-none sm:text-7xl">{profile.name}</h1>
+            <h1 className="mt-2 font-display text-4xl leading-none tracking-[-0.045em] sm:text-6xl">{profile.name}</h1>
           </div>
         </div>
         <dl className="grid grid-cols-4 gap-8 sm:gap-12">
           {statItems.map((s) => (
             <div key={s.label}>
-              <dd className="font-display text-4xl leading-none tabular-nums sm:text-5xl">
+              <dd className="font-display text-3xl leading-none tabular-nums sm:text-4xl">
                 {s.href ? (
                   <Link href={s.href} className="transition-colors hover:text-brand">
                     {s.value}
@@ -102,7 +102,7 @@ export default async function ProfilePage({ params, searchParams }: PageProps<"/
           >
             {t.label}
             {t.id === "watchlist" && stats.watchlist > 0 && (
-              <span className="ml-1.5 font-mono text-[11px] text-muted-foreground">{stats.watchlist}</span>
+              <span className="ml-1.5 tabular-nums text-[11px] text-muted-foreground">{stats.watchlist}</span>
             )}
           </Link>
         ))}
@@ -129,7 +129,7 @@ export default async function ProfilePage({ params, searchParams }: PageProps<"/
 }
 
 function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="max-w-md py-6 font-display text-2xl leading-snug text-muted-foreground">{children}</p>;
+  return <p className="max-w-md py-6 text-lg leading-snug text-muted-foreground">{children}</p>;
 }
 
 async function FilmsTab({
@@ -202,8 +202,8 @@ async function ReviewsTab({ userId, isMe }: { userId: string; isMe: boolean }) {
           }
           heading={
             <Link href={`/film/${r.film.id}`} className="mb-2 flex items-baseline gap-2 hover:text-brand">
-              <span className="font-display text-3xl leading-tight">{r.film.title}</span>
-              <span className="font-mono text-xs text-muted-foreground">{yearOf(r.film.releaseDate)}</span>
+              <span className="font-display text-2xl leading-tight">{r.film.title}</span>
+              <span className="tabular-nums text-xs text-muted-foreground">{yearOf(r.film.releaseDate)}</span>
             </Link>
           }
         />
