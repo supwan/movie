@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { HeartIcon } from "lucide-react";
+import { formatDate } from "@/lib/format";
 import { Stars } from "./stars";
 import { UserAvatar } from "./user-avatar";
 
-export function formatDate(value: string | Date) {
-  const date = typeof value === "string" ? new Date(`${value}T00:00:00Z`) : value;
-  return date.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-}
+export { formatDate };
 
 export function ReviewItem({
   author,
@@ -28,27 +26,26 @@ export function ReviewItem({
   aside?: React.ReactNode;
 }) {
   return (
-    <article className="flex gap-4 border-b py-5 last:border-b-0">
+    <article className="flex gap-5 border-b py-8 first:pt-2 last:border-b-0">
       {aside}
-      {author && <UserAvatar name={author.name} image={author.image} />}
+      {author && <UserAvatar name={author.name} image={author.image} className="mt-0.5" />}
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-          {heading}
+        {heading}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           {author && (
-            <span className="text-muted-foreground">
-              Review by{" "}
-              <Link href={`/u/${author.username}`} className="font-semibold text-foreground hover:text-primary">
-                {author.name}
-              </Link>
-            </span>
+            <Link href={`/u/${author.username}`} className="text-sm font-medium hover:text-brand">
+              {author.name}
+            </Link>
           )}
           <Stars rating={rating} />
-          {liked && <HeartIcon className="size-3.5 fill-like text-like" aria-label="Liked" />}
+          {liked && <HeartIcon className="size-3 fill-like stroke-0" aria-label="Liked" />}
+          <span className="font-mono text-[11px] text-muted-foreground">
+            {watchedOn ? `Watched ${formatDate(watchedOn)}` : `Logged ${formatDate(updatedAt)}`}
+          </span>
         </div>
-        <p className="mt-0.5 text-xs text-muted-foreground">
-          {watchedOn ? `Watched ${formatDate(watchedOn)}` : `Logged ${formatDate(updatedAt)}`}
-        </p>
-        {review && <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-foreground/90">{review}</p>}
+        {review && (
+          <p className="mt-3 max-w-[62ch] text-[15px] leading-7 whitespace-pre-line text-foreground/85">{review}</p>
+        )}
       </div>
     </article>
   );

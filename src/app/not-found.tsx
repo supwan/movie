@@ -1,13 +1,15 @@
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto grid max-w-md justify-items-center gap-4 px-4 py-24 text-center">
-      <h1 className="text-2xl font-semibold">Nothing playing here</h1>
-      <p className="text-muted-foreground">We couldn&apos;t find that page, film or member.</p>
-      <Link href="/" className={buttonVariants({ variant: "secondary" })}>
-        Back home
+    <div className="mx-auto max-w-7xl px-6 py-32">
+      <p className="eyebrow">404 · Reel missing</p>
+      <h1 className="mt-4 max-w-3xl font-display text-6xl leading-[0.98] sm:text-8xl">
+        Nothing is <em className="text-brand">playing</em> here.
+      </h1>
+      <p className="mt-6 max-w-md text-muted-foreground">We couldn&apos;t find that page, film or member.</p>
+      <Link href="/" className="mt-10 inline-block text-sm underline-offset-4 hover:underline">
+        ← Back to the lobby
       </Link>
     </div>
   );

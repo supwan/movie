@@ -5,10 +5,8 @@ import { EyeIcon, HeartIcon, ClockIcon, PencilLineIcon } from "lucide-react";
 import { toast } from "sonner";
 import { deleteLog, saveLog, setWatchlist, type ActionResult, type LogInput } from "@/app/actions";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { RatingInput } from "./rating-input";
@@ -62,7 +60,7 @@ export function FilmActions({
 
   function toggleWatched() {
     if (state.watched) {
-      if (state.review && !confirm("Remove this film from your films? Your rating and review will be deleted.")) return;
+      if (state.review && !confirm("Remove this film from your diary? Your rating and review will be deleted.")) return;
       run(
         { ...state, watched: false, rating: null, liked: false, review: null, watchedOn: null },
         () => deleteLog(movieId),
@@ -73,42 +71,38 @@ export function FilmActions({
   }
 
   return (
-    <Card size="sm" className="w-full">
-      <CardContent className="grid gap-4">
-        <div className="grid grid-cols-3 gap-1">
-          <ToggleAction
-            active={state.watched}
-            onClick={toggleWatched}
-            icon={<EyeIcon className={cn("size-6", state.watched && "text-primary")} />}
-            label={state.watched ? "Watched" : "Watch"}
-          />
-          <ToggleAction
-            active={state.liked}
-            onClick={() => save({ liked: !state.liked })}
-            icon={<HeartIcon className={cn("size-6", state.liked && "fill-like text-like")} />}
-            label={state.liked ? "Liked" : "Like"}
-          />
-          <ToggleAction
-            active={state.onWatchlist}
-            onClick={() =>
-              run({ ...state, onWatchlist: !state.onWatchlist }, () => setWatchlist(movieId, !state.onWatchlist))
-            }
-            icon={<ClockIcon className={cn("size-6", state.onWatchlist && "text-sky-400")} />}
-            label="Watchlist"
-            disabled={state.watched && !state.onWatchlist}
-            title={state.watched && !state.onWatchlist ? "You've already watched this" : undefined}
-          />
-        </div>
+    <div className="overflow-hidden rounded-md border bg-card/70">
+      <div className="grid grid-cols-3 divide-x">
+        <ToggleAction
+          active={state.watched}
+          onClick={toggleWatched}
+          icon={<EyeIcon strokeWidth={1.5} className={cn("size-5", state.watched && "text-brand")} />}
+          label={state.watched ? "Watched" : "Watch"}
+        />
+        <ToggleAction
+          active={state.liked}
+          onClick={() => save({ liked: !state.liked })}
+          icon={<HeartIcon strokeWidth={1.5} className={cn("size-5", state.liked && "fill-like text-like")} />}
+          label={state.liked ? "Liked" : "Like"}
+        />
+        <ToggleAction
+          active={state.onWatchlist}
+          onClick={() =>
+            run({ ...state, onWatchlist: !state.onWatchlist }, () => setWatchlist(movieId, !state.onWatchlist))
+          }
+          icon={<ClockIcon strokeWidth={1.5} className={cn("size-5", state.onWatchlist && "text-brand")} />}
+          label="Watchlist"
+          disabled={state.watched && !state.onWatchlist}
+          title={state.watched && !state.onWatchlist ? "You've already watched this" : undefined}
+        />
+      </div>
 
-        <Separator />
+      <div className="grid justify-items-center gap-2 border-t px-4 py-5">
+        <span className="eyebrow">{state.rating ? "Your rating" : "Rate"}</span>
+        <RatingInput value={state.rating} onChange={(rating) => save({ rating })} />
+      </div>
 
-        <div className="grid justify-items-center gap-1">
-          <span className="text-xs text-muted-foreground">{state.rating ? "Rated" : "Rate"}</span>
-          <RatingInput value={state.rating} onChange={(rating) => save({ rating })} />
-        </div>
-
-        <Separator />
-
+      <div className="border-t">
         {editing ? (
           <ReviewForm
             title={title}
@@ -116,18 +110,22 @@ export function FilmActions({
             pending={pending}
             onCancel={() => setEditing(false)}
             onSave={(review, watchedOn) => {
-              save({ review, watchedOn }, "Saved to your films");
+              save({ review, watchedOn }, "Saved to your diary");
               setEditing(false);
             }}
           />
         ) : (
-          <Button variant="secondary" onClick={() => setEditing(true)}>
-            <PencilLineIcon />
+          <button
+            type="button"
+            onClick={() => setEditing(true)}
+            className="flex w-full items-center justify-center gap-2 px-4 py-3.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          >
+            <PencilLineIcon className="size-3.5" />
             {state.review ? "Edit your review" : state.watched ? "Add a review or date" : "Review or log…"}
-          </Button>
+          </button>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
 
@@ -145,7 +143,7 @@ function ToggleAction({
     <button
       type="button"
       aria-pressed={active}
-      className="flex flex-col items-center gap-1 rounded-md py-2 text-xs text-muted-foreground transition hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+      className="flex flex-col items-center gap-1.5 py-4 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
       {...props}
     >
       {icon}
@@ -172,14 +170,14 @@ function ReviewForm({
 
   return (
     <form
-      className="grid gap-3"
+      className="grid gap-4 p-4"
       onSubmit={(e) => {
         e.preventDefault();
         onSave(review.trim() || null, watchedOn || null);
       }}
     >
       <div className="grid gap-1.5">
-        <Label htmlFor="watched-on">Watched on</Label>
+        <Label htmlFor="watched-on" className="eyebrow">Watched on</Label>
         <Input
           id="watched-on"
           type="date"
@@ -189,13 +187,14 @@ function ReviewForm({
         />
       </div>
       <div className="grid gap-1.5">
-        <Label htmlFor="review">Review</Label>
+        <Label htmlFor="review" className="eyebrow">Review</Label>
         <Textarea
           id="review"
           value={review}
           onChange={(e) => setReview(e.target.value)}
           placeholder={`What did you think of ${title}?`}
-          rows={6}
+          rows={7}
+          className="text-[15px] leading-6"
           maxLength={10000}
         />
       </div>

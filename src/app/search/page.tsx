@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SearchIcon } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { ArrowRightIcon } from "lucide-react";
 import { Poster, PosterGrid } from "@/components/poster";
 import { TmdbSetupNotice } from "@/components/tmdb-setup-notice";
 import { getCurrentUser } from "@/lib/auth";
 import { getUserRatingsFor } from "@/lib/queries";
-import { getTrending, searchMovies, TmdbNotConfiguredError, yearOf } from "@/lib/tmdb";
+import { getTrending, searchMovies, TmdbNotConfiguredError } from "@/lib/tmdb";
 
 export const metadata: Metadata = { title: "Films" };
 
@@ -22,7 +20,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
       ? await searchMovies(q, page)
       : { results: await getTrending(), totalPages: 1, totalResults: 0 };
   } catch (err) {
-    if (err instanceof TmdbNotConfiguredError) return <TmdbSetupNotice className="mx-auto my-16 max-w-xl" />;
+    if (err instanceof TmdbNotConfiguredError) return <TmdbSetupNotice className="mx-auto my-24 max-w-xl px-6" />;
     throw err;
   }
 
@@ -31,68 +29,77 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
   const pageHref = (p: number) => `/search?q=${encodeURIComponent(q)}&page=${p}`;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <form action="/search" className="mx-auto flex max-w-xl gap-2">
-        <div className="relative flex-1">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
+    <div className="mx-auto max-w-7xl px-6 pt-16">
+      <form action="/search" role="search" className="group border-b pb-3 transition-colors focus-within:border-foreground/40">
+        <label htmlFor="search-q" className="eyebrow">
+          Search films
+        </label>
+        <div className="mt-2 flex items-center gap-4">
+          <input
+            id="search-q"
             name="q"
             type="search"
             defaultValue={q}
-            placeholder="Find a film you've watched…"
-            aria-label="Search films"
-            className="h-10 pl-9"
+            placeholder="Title of a film you've seen…"
+            className="min-w-0 flex-1 bg-transparent font-display text-4xl outline-none placeholder:text-foreground/25 sm:text-6xl"
             autoFocus={!q}
           />
+          <button
+            type="submit"
+            aria-label="Search"
+            className="grid size-11 shrink-0 place-items-center rounded-full border text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
+          >
+            <ArrowRightIcon className="size-4" />
+          </button>
         </div>
-        <Button type="submit" size="lg" className="h-10 px-4">
-          Search
-        </Button>
       </form>
 
-      <h1 className="mt-10 mb-4 border-b pb-1.5 text-xs tracking-wider text-muted-foreground uppercase">
-        {q ? `${results.totalResults.toLocaleString()} results for “${q}”` : "Trending this week"}
-      </h1>
+      <div className="mt-12 mb-8 flex items-baseline justify-between">
+        <h1 className="font-display text-3xl sm:text-4xl">
+          {q ? (
+            <>
+              Results for <em className="text-brand">{q}</em>
+            </>
+          ) : (
+            "Trending this week"
+          )}
+        </h1>
+        {q && (
+          <span className="font-mono text-xs text-muted-foreground tabular-nums">
+            {results.totalResults.toLocaleString()} {results.totalResults === 1 ? "film" : "films"}
+          </span>
+        )}
+      </div>
 
       {results.results.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No films found. Try a different title.</p>
+        <p className="font-display text-2xl text-muted-foreground">No films found. Try a different title.</p>
       ) : (
         <PosterGrid>
           {results.results.map((film) => {
             const m = mine?.get(film.id);
-            return (
-              <Poster
-                key={film.id}
-                film={film}
-                rating={m?.rating}
-                liked={m?.liked}
-                caption={
-                  !m && (
-                    <span className="truncate">
-                      {film.title} {yearOf(film.releaseDate) && `(${yearOf(film.releaseDate)})`}
-                    </span>
-                  )
-                }
-              />
-            );
+            return <Poster key={film.id} film={film} showTitle rating={m?.rating} liked={m?.liked} />;
           })}
         </PosterGrid>
       )}
 
       {q && results.totalPages > 1 && (
-        <nav className="mt-10 flex items-center justify-center gap-2 text-sm" aria-label="Pagination">
-          {page > 1 && (
-            <Link href={pageHref(page - 1)} className={buttonVariants({ variant: "outline", size: "sm" })}>
-              Previous
+        <nav className="mt-16 flex items-center justify-between border-t pt-6 text-sm" aria-label="Pagination">
+          {page > 1 ? (
+            <Link href={pageHref(page - 1)} className="text-muted-foreground hover:text-foreground">
+              ← Previous
             </Link>
+          ) : (
+            <span />
           )}
-          <span className="px-2 text-muted-foreground">
-            Page {page} of {results.totalPages}
+          <span className="font-mono text-xs text-muted-foreground">
+            {page} / {results.totalPages}
           </span>
-          {page < results.totalPages && (
-            <Link href={pageHref(page + 1)} className={buttonVariants({ variant: "outline", size: "sm" })}>
-              Next
+          {page < results.totalPages ? (
+            <Link href={pageHref(page + 1)} className="text-muted-foreground hover:text-foreground">
+              Next →
             </Link>
+          ) : (
+            <span />
           )}
         </nav>
       )}

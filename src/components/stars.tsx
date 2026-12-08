@@ -14,28 +14,23 @@ export function Stars({
   if (!rating) return null;
   const full = Math.floor(rating / 2);
   const half = rating % 2 === 1;
-  const iconSize = size === "xs" ? "size-3" : size === "sm" ? "size-3.5" : "size-5";
+  const iconSize = size === "xs" ? "size-2.5" : size === "sm" ? "size-3" : "size-4";
   return (
     <span
-      className={cn("inline-flex items-center gap-px text-star", className)}
+      className={cn("inline-flex items-center text-star", className)}
       aria-label={`${formatRating(rating)} out of 5 stars`}
       role="img"
     >
       {Array.from({ length: full }, (_, i) => (
-        <StarIcon key={i} className={cn(iconSize, "fill-current")} aria-hidden />
+        <StarIcon key={i} className={cn(iconSize, "fill-current stroke-0")} aria-hidden />
       ))}
-      {half && <HalfStar className={iconSize} />}
-    </span>
-  );
-}
-
-function HalfStar({ className }: { className?: string }) {
-  return (
-    <span className={cn("relative inline-block overflow-hidden", className)} aria-hidden>
-      <StarIcon className={cn(className, "absolute inset-0 opacity-25")} />
-      <span className="absolute inset-y-0 left-0 w-1/2 overflow-hidden">
-        <StarIcon className={cn(className, "fill-current")} />
-      </span>
+      {half && (
+        <span className={cn("relative inline-block overflow-hidden", iconSize)} aria-hidden>
+          <span className="absolute inset-y-0 left-0 w-1/2 overflow-hidden">
+            <StarIcon className={cn(iconSize, "fill-current stroke-0")} />
+          </span>
+        </span>
+      )}
     </span>
   );
 }

@@ -24,7 +24,7 @@ export async function getRecentActivity(limit = 12) {
       id: log.id,
       rating: log.rating,
       liked: log.liked,
-      hasReview: sql<boolean>`${log.review} is not null and ${log.review} != ''`.mapWith(Boolean),
+      excerpt: sql<string | null>`substr(${log.review}, 1, 280)`,
       updatedAt: log.updatedAt,
       film: filmColumns,
       author: authorColumns,

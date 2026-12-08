@@ -30,19 +30,21 @@ export function UserMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="flex items-center gap-2 rounded-full p-0.5 pr-2 text-sm font-medium outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+        className="rounded-full outline-none ring-offset-2 ring-offset-background transition hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring"
         aria-label="Account menu"
       >
-        <UserAvatar name={user.name} image={user.image} size="sm" />
-        <span className="hidden max-w-32 truncate sm:inline">{user.name}</span>
+        <UserAvatar name={user.name} image={user.image} />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-48">
+      <DropdownMenuContent align="end" className="w-52">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>@{user.username}</DropdownMenuLabel>
+          <DropdownMenuLabel className="grid gap-0.5 py-2">
+            <span className="text-sm font-medium text-foreground">{user.name}</span>
+            <span className="font-mono text-xs text-muted-foreground">@{user.username}</span>
+          </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => router.push(`/u/${user.username}`)}>
-          <UserIcon /> Profile
+          <UserIcon /> Your diary
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => router.push(`/u/${user.username}?tab=watchlist`)}>
           <BookmarkIcon /> Watchlist

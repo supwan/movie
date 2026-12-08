@@ -32,20 +32,22 @@ export function RatingInput({
         {[1, 2, 3, 4, 5].map((star) => {
           const fill = shown >= star * 2 ? "full" : shown === star * 2 - 1 ? "half" : "none";
           return (
-            <span key={star} className="relative size-8">
+            <span key={star} className="relative size-8 px-px">
               <StarIcon
                 aria-hidden
+                strokeWidth={1.25}
                 className={cn(
                   "size-8 transition-colors",
-                  fill === "full" ? "fill-star text-star" : "text-muted-foreground/40",
-                  hover != null && fill === "full" && "fill-primary text-primary",
+                  fill === "full" ? "fill-star text-star" : "text-foreground/25",
+                  hover != null && fill === "full" && "fill-brand text-brand",
                 )}
               />
               {fill === "half" && (
                 <span className="pointer-events-none absolute inset-y-0 left-0 w-1/2 overflow-hidden">
                   <StarIcon
                     aria-hidden
-                    className={cn("size-8", hover != null ? "fill-primary text-primary" : "fill-star text-star")}
+                    strokeWidth={1.25}
+                    className={cn("size-8", hover != null ? "fill-brand text-brand" : "fill-star text-star")}
                   />
                 </span>
               )}

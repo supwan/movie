@@ -10,10 +10,10 @@ export type MovieSummary = {
   title: string;
   releaseDate: string | null;
   posterPath: string | null;
+  backdropPath: string | null;
 };
 
 export type MovieDetails = MovieSummary & {
-  backdropPath: string | null;
   overview: string | null;
   tagline: string | null;
   runtime: number | null;
@@ -51,6 +51,7 @@ type RawListMovie = {
   title: string;
   release_date?: string;
   poster_path: string | null;
+  backdrop_path?: string | null;
 };
 
 const toSummary = (m: RawListMovie): MovieSummary => ({
@@ -58,6 +59,7 @@ const toSummary = (m: RawListMovie): MovieSummary => ({
   title: m.title,
   releaseDate: m.release_date || null,
   posterPath: m.poster_path,
+  backdropPath: m.backdrop_path ?? null,
 });
 
 export async function getTrending(): Promise<MovieSummary[]> {
@@ -78,7 +80,6 @@ export async function searchMovies(query: string, page = 1) {
 }
 
 type RawDetails = RawListMovie & {
-  backdrop_path: string | null;
   overview: string | null;
   tagline: string | null;
   runtime: number | null;
@@ -110,7 +111,6 @@ export async function getMovieDetails(id: number): Promise<MovieDetails | null> 
 
   const details: MovieDetails = {
     ...toSummary(raw),
-    backdropPath: raw.backdrop_path,
     overview: raw.overview || null,
     tagline: raw.tagline || null,
     runtime: raw.runtime || null,

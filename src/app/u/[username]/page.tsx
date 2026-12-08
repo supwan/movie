@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Poster, PosterGrid, PosterImage } from "@/components/poster";
 import { RatingHistogram } from "@/components/rating-histogram";
-import { formatDate, ReviewItem } from "@/components/review-item";
+import { ReviewItem } from "@/components/review-item";
 import { UserAvatar } from "@/components/user-avatar";
 import { getCurrentUser } from "@/lib/auth";
 import {
@@ -56,56 +56,72 @@ export default async function ProfilePage({ params, searchParams }: PageProps<"/
     { label: "Films", value: stats.films, href: base },
     { label: "This year", value: stats.thisYear },
     { label: "Reviews", value: stats.reviews, href: `${base}?tab=reviews` },
-    { label: "Watchlist", value: stats.watchlist, href: `${base}?tab=watchlist` },
+    { label: "Liked", value: stats.likes, href: `${base}?tab=likes` },
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <header className="flex flex-wrap items-center gap-6">
-        <UserAvatar name={profile.name} image={profile.image} className="size-20 text-xl" />
-        <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-bold">{profile.name}</h1>
-          <p className="text-sm text-muted-foreground">
-            @{profile.displayUsername ?? profile.username} · Member since {formatDate(profile.createdAt)}
-          </p>
+    <div className="mx-auto max-w-7xl px-6 pt-16">
+      <header className="grid gap-10 border-b pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="flex items-center gap-6">
+          <UserAvatar name={profile.name} image={profile.image} className="size-20 text-3xl sm:size-24" />
+          <div className="min-w-0">
+            <p className="eyebrow">
+              @{profile.displayUsername ?? profile.username} · Since {profile.createdAt.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })}
+            </p>
+            <h1 className="mt-2 font-display text-5xl leading-none sm:text-7xl">{profile.name}</h1>
+          </div>
         </div>
-        <dl className="flex divide-x">
+        <dl className="grid grid-cols-4 gap-8 sm:gap-12">
           {statItems.map((s) => (
-            <div key={s.label} className="px-4 text-center first:pl-0 last:pr-0">
-              <dd className="text-xl font-semibold tabular-nums">
-                {s.href ? <Link href={s.href} className="hover:text-primary">{s.value}</Link> : s.value}
+            <div key={s.label}>
+              <dd className="font-display text-4xl leading-none tabular-nums sm:text-5xl">
+                {s.href ? (
+                  <Link href={s.href} className="transition-colors hover:text-brand">
+                    {s.value}
+                  </Link>
+                ) : (
+                  s.value
+                )}
               </dd>
-              <dt className="text-xs tracking-wider text-muted-foreground uppercase">{s.label}</dt>
+              <dt className="eyebrow mt-2">{s.label}</dt>
             </div>
           ))}
         </dl>
       </header>
 
-      <nav className="mt-8 flex gap-1 border-b" aria-label="Profile sections">
+      <nav className="scrollbar-none -mx-6 flex gap-8 overflow-x-auto border-b px-6 sm:mx-0 sm:px-0" aria-label="Profile sections">
         {TABS.map((t) => (
           <Link
             key={t.id}
             href={t.id === "films" ? base : `${base}?tab=${t.id}`}
             aria-current={tab === t.id ? "page" : undefined}
             className={cn(
-              "-mb-px border-b-2 px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground",
-              tab === t.id ? "border-primary text-foreground" : "border-transparent",
+              "-mb-px shrink-0 border-b py-4 text-sm transition-colors hover:text-foreground",
+              tab === t.id ? "border-foreground text-foreground" : "border-transparent text-muted-foreground",
             )}
           >
             {t.label}
+            {t.id === "watchlist" && stats.watchlist > 0 && (
+              <span className="ml-1.5 font-mono text-[11px] text-muted-foreground">{stats.watchlist}</span>
+            )}
           </Link>
         ))}
       </nav>
 
-      <div className="mt-6 grid gap-10 md:grid-cols-[1fr_240px]">
+      <div className="mt-10 grid gap-14 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div className="min-w-0">
           {tab === "films" && <FilmsTab userId={profile.id} sort={sort} base={base} isMe={isMe} />}
           {tab === "likes" && <FilmsTab userId={profile.id} sort={sort} base={`${base}?tab=likes`} likedOnly isMe={isMe} />}
           {tab === "reviews" && <ReviewsTab userId={profile.id} isMe={isMe} />}
           {tab === "watchlist" && <WatchlistTab userId={profile.id} isMe={isMe} />}
         </div>
-        <aside className="grid content-start gap-6">
-          <RatingHistogram histogram={stats.histogram} average={stats.average} count={stats.histogram.reduce((a, b) => a + b, 0)} />
+        <aside className="grid content-start gap-10">
+          <RatingHistogram
+            label="Ratings"
+            histogram={stats.histogram}
+            average={stats.average}
+            count={stats.histogram.reduce((a, b) => a + b, 0)}
+          />
         </aside>
       </div>
     </div>
@@ -113,7 +129,7 @@ export default async function ProfilePage({ params, searchParams }: PageProps<"/
 }
 
 function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{children}</p>;
+  return <p className="max-w-md py-6 font-display text-2xl leading-snug text-muted-foreground">{children}</p>;
 }
 
 async function FilmsTab({
@@ -136,7 +152,7 @@ async function FilmsTab({
         {likedOnly ? "No liked films yet." : isMe ? (
           <>
             You haven&apos;t logged any films yet.{" "}
-            <Link href="/search" className="text-primary underline-offset-4 hover:underline">Find one you&apos;ve watched</Link>.
+            <Link href="/search" className="text-foreground underline-offset-4 hover:underline">Find one you&apos;ve watched</Link>.
           </>
         ) : "No films logged yet."}
       </Empty>
@@ -145,16 +161,16 @@ async function FilmsTab({
   const sep = base.includes("?") ? "&" : "?";
   return (
     <>
-      <div className="mb-4 flex items-center justify-end gap-1 text-xs">
-        <span className="mr-1 text-muted-foreground">Sort by</span>
+      <div className="mb-8 flex items-center justify-end gap-4 text-sm">
+        <span className="eyebrow">Sort</span>
         {SORTS.map((s) => (
           <Link
             key={s.id}
             href={s.id === "recent" ? base : `${base}${sep}sort=${s.id}`}
             aria-current={sort === s.id ? "true" : undefined}
             className={cn(
-              "rounded-md px-2 py-1 text-muted-foreground hover:text-foreground",
-              sort === s.id && "bg-muted text-foreground",
+              "transition-colors hover:text-foreground",
+              sort === s.id ? "text-foreground" : "text-muted-foreground",
             )}
           >
             {s.label}
@@ -163,7 +179,7 @@ async function FilmsTab({
       </div>
       <PosterGrid className="sm:grid-cols-4 md:grid-cols-5">
         {films.map((f) => (
-          <Poster key={f.id} film={f.film} rating={f.rating} liked={f.liked} hasReview={f.hasReview} />
+          <Poster key={f.id} film={f.film} rating={f.rating} liked={f.liked} />
         ))}
       </PosterGrid>
     </>
@@ -180,14 +196,14 @@ async function ReviewsTab({ userId, isMe }: { userId: string; isMe: boolean }) {
           key={r.id}
           {...r}
           aside={
-            <Link href={`/film/${r.film.id}`} className="w-16 shrink-0 sm:w-20">
+            <Link href={`/film/${r.film.id}`} className="w-16 shrink-0 transition-opacity hover:opacity-85 sm:w-24">
               <PosterImage film={r.film} size="w185" />
             </Link>
           }
           heading={
-            <Link href={`/film/${r.film.id}`} className="text-base font-semibold hover:text-primary">
-              {r.film.title}{" "}
-              <span className="font-normal text-muted-foreground">{yearOf(r.film.releaseDate)}</span>
+            <Link href={`/film/${r.film.id}`} className="mb-2 flex items-baseline gap-2 hover:text-brand">
+              <span className="font-display text-3xl leading-tight">{r.film.title}</span>
+              <span className="font-mono text-xs text-muted-foreground">{yearOf(r.film.releaseDate)}</span>
             </Link>
           }
         />
@@ -203,7 +219,7 @@ async function WatchlistTab({ userId, isMe }: { userId: string; isMe: boolean })
   return (
     <PosterGrid className="sm:grid-cols-4 md:grid-cols-5">
       {items.map((i) => (
-        <Poster key={i.film.id} film={i.film} />
+        <Poster key={i.film.id} film={i.film} showTitle />
       ))}
     </PosterGrid>
   );

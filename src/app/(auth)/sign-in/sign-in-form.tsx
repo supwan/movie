@@ -34,21 +34,21 @@ export function SignInForm({ next }: { next: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4">
+    <form onSubmit={onSubmit} className="grid gap-5">
       <div className="grid gap-1.5">
-        <Label htmlFor="login">Username or email</Label>
-        <Input id="login" name="login" autoComplete="username" required autoFocus />
+        <Label htmlFor="login" className="eyebrow">Username or email</Label>
+        <Input className="h-11 rounded-md bg-card/60 px-3.5 text-[15px]" id="login" name="login" autoComplete="username" required autoFocus />
       </div>
       <div className="grid gap-1.5">
-        <Label htmlFor="password">Password</Label>
-        <Input id="password" name="password" type="password" autoComplete="current-password" required />
+        <Label htmlFor="password" className="eyebrow">Password</Label>
+        <Input className="h-11 rounded-md bg-card/60 px-3.5 text-[15px]" id="password" name="password" type="password" autoComplete="current-password" required />
       </div>
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
-      <Button type="submit" size="lg" disabled={pending}>
+      <Button type="submit" size="lg" disabled={pending} className="mt-2 h-11 rounded-full text-[15px]">
         {pending ? "Signing in…" : "Sign in"}
       </Button>
     </form>

@@ -35,14 +35,15 @@ export function SignUpForm({ next }: { next: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4">
+    <form onSubmit={onSubmit} className="grid gap-5">
       <div className="grid gap-1.5">
-        <Label htmlFor="name">Name</Label>
-        <Input id="name" name="name" autoComplete="name" required autoFocus />
+        <Label htmlFor="name" className="eyebrow">Name</Label>
+        <Input className="h-11 rounded-md bg-card/60 px-3.5 text-[15px]" id="name" name="name" autoComplete="name" required autoFocus />
       </div>
       <div className="grid gap-1.5">
-        <Label htmlFor="username">Username</Label>
+        <Label htmlFor="username" className="eyebrow">Username</Label>
         <Input
+          className="h-11 rounded-md bg-card/60 px-3.5 text-[15px]"
           id="username"
           name="username"
           autoComplete="username"
@@ -52,22 +53,22 @@ export function SignUpForm({ next }: { next: string }) {
           pattern="[A-Za-z0-9_.]+"
           title="Letters, numbers, underscores and dots"
         />
-        <p className="text-xs text-muted-foreground">Your profile lives at /u/username.</p>
+        <p className="font-mono text-[11px] text-muted-foreground">/u/<span className="text-foreground/70">username</span></p>
       </div>
       <div className="grid gap-1.5">
-        <Label htmlFor="email">Email</Label>
-        <Input id="email" name="email" type="email" autoComplete="email" required />
+        <Label htmlFor="email" className="eyebrow">Email</Label>
+        <Input className="h-11 rounded-md bg-card/60 px-3.5 text-[15px]" id="email" name="email" type="email" autoComplete="email" required />
       </div>
       <div className="grid gap-1.5">
-        <Label htmlFor="password">Password</Label>
-        <Input id="password" name="password" type="password" autoComplete="new-password" required minLength={8} />
+        <Label htmlFor="password" className="eyebrow">Password</Label>
+        <Input className="h-11 rounded-md bg-card/60 px-3.5 text-[15px]" id="password" name="password" type="password" autoComplete="new-password" required minLength={8} />
       </div>
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
-      <Button type="submit" size="lg" disabled={pending}>
+      <Button type="submit" size="lg" disabled={pending} className="mt-2 h-11 rounded-full text-[15px]">
         {pending ? "Creating account…" : "Create account"}
       </Button>
     </form>

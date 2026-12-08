@@ -10,8 +10,9 @@ export default async function SignUpPage({ searchParams }: PageProps<"/sign-up">
   await redirectIfSignedIn(next);
   return (
     <AuthCard
-      title="Create your account"
-      description="Start a diary of everything you watch."
+      eyebrow="Create an account"
+      title={<>Start your <em className="text-brand">diary.</em></>}
+      description="Free, private by default, and yours to keep."
       footer={{ text: "Already have one?", href: `/sign-in?next=${encodeURIComponent(next)}`, link: "Sign in" }}
     >
       <SignUpForm next={next} />
